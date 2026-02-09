@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "owl-watcher"
+version = "0.1.0"
+description = "Network monitoring and anomaly detection toolkit."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "scapy",
+  "pandas",
+  "numpy",
+  "scikit-learn",
+  "joblib",
+  "influxdb-client",
+  "fastapi",
+  "uvicorn",
+  "pydantic",
+  "python-dotenv",
+  "matplotlib",
+  "seaborn",
+  "requests",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+ml = ["scikit-learn", "joblib"]
+reporting = ["matplotlib", "seaborn"]
+api = ["fastapi", "uvicorn"]
+storage = ["influxdb-client"]
+capture = ["scapy"]
+alerts = ["requests"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

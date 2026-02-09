@@ -1,0 +1,13 @@
+[Unit]
+Description=owl-watcher API service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/owl-watcher
+EnvironmentFile=/opt/owl-watcher/.env
+ExecStart=/opt/owl-watcher/.venv/bin/python -m owl_watcher.api.main
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
